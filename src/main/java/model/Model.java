@@ -4,16 +4,16 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class Model {
     private List<String> szavak = new ArrayList<>();
 
     public void beolvasFajl(String fajlNev) {
-        szavak.clear();
         try {
-            String sor = Files.readString(Path.of(fajlNev)); // modern Path.of
-            szavak = new ArrayList<>(List.of(sor.split(" ")));
+            szavak = List.of(Files.readString(Path.of(fajlNev)).split(" "));
         } catch (IOException e) {
             System.out.println("Hiba a fájl beolvasásakor: " + e.getMessage());
         }
@@ -22,6 +22,7 @@ public class Model {
     public List<String> getSzavak() {
         return szavak;
     }
+
 
     public int szavakSzama() {
         return szavak.size();
@@ -36,4 +37,37 @@ public class Model {
         }
         return leghosszabb;
     }
+
+    public int hanySzobanVanEgyKarakter(char karakter) {
+        int db = 0;
+        for (int i = 0; i < szavak.size(); i++) {
+            if (szavak.get(i).contains(String.valueOf(karakter))) {
+                db++;
+            }
+        }
+        return db;
+    }
+
+    public String csereSzoElsoEsUtolsoBetuit(int szoIndex) {
+        String szo = szavak.get(szoIndex);
+        return szo.charAt(szo.length() - 1) + szo.substring(1, szo.length() - 1) + szo.charAt(0);
+    }
+
+    public boolean vanEEgyformaSzo() {
+        Set<String> ellenorzo = new HashSet<>();
+        boolean vanDupla = false;
+
+        for (String szo : szavak) {
+            if (!ellenorzo.add(szo)) { // ha már benne van, add() false
+                vanDupla = true;
+                break;
+            }
+        }
+
+        return vanDupla;
+    }
+
+    // van egyforma szó?
+    // egy betű hányszor fordul elő egy szóban
+    // egy betű hányszor fordul elő a szövegben
 }
