@@ -67,7 +67,11 @@ public class Model {
         return vanDupla;
     }
 
-    // van egyforma szó?
-    // egy betű hányszor fordul elő egy szóban
-    // egy betű hányszor fordul elő a szövegben
+    public int hanyszorFordulEloEgyBetuEgySzoban(char karakter, int szoIndex) {
+        return 404;
+    }
+
+    public int hanszorFordulEloEgyBetuASzovegben(char karakter) {
+        return 404;
+    }
 }
